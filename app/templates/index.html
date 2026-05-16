@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSlope — Predictive Geotechnical Intelligence</title>
+    <meta name="description" content="An adaptive, trust-aware sensor network leveraging machine learning for real-time landslide risk prediction and proactive crisis analytics.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+    <nav id="main-nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">Safe<span>Slope</span></a>
+            <div class="nav-links">
+                <a href="#hero" class="nav-link active" data-section="hero">Platform</a>
+                <a href="#architecture" class="nav-link" data-section="architecture">Technical Blueprint</a>
+                <a href="#metrics" class="nav-link" data-section="metrics">Analytics</a>
+                <a href="#network-map" class="nav-link" data-section="network-map">Visibility Maps</a>
+            </div>
+            <button id="refresh-btn" class="nav-cta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.92-10.22l5.08 5.08"/></svg>
+                Live Refresh
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <section id="hero" class="hero-section">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <h1>Predictive<br>Geotechnical<br>Intelligence</h1>
+                <p class="hero-sub">An adaptive, trust-aware sensor network leveraging machine learning for real-time landslide risk prediction and proactive crisis analytics.</p>
+                <div class="hero-actions">
+                    <a href="#metrics" class="btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        View System
+                    </a>
+                    <a href="#network-map" class="btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>
+                        See Results
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <canvas id="hero-terrain-canvas"></canvas>
+                <div class="hero-glow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ SYSTEM ARCHITECTURE ═══════════════════ -->
+    <section id="architecture" class="section">
+        <div class="section-container">
+            <div class="section-intro">
+                <h2>System Architecture</h2>
+                <p>Our multi-layered approach validates sensor readings, identifies faulty sensors, and ensures data integrity through adaptive clustering before applying predictive ML models.</p>
+            </div>
+
+            <div class="arch-grid">
+                <!-- Card 1 -->
+                <div class="arch-card">
+                    <div class="arch-icon" style="--icon-color: #38bdf8;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/><circle cx="5" cy="5" r="1.5" fill="currentColor"/><circle cx="19" cy="8" r="1.5" fill="currentColor"/><circle cx="7" cy="19" r="1.5" fill="currentColor"/></svg>
+                    </div>
+                    <h3>Trust-Aware Clustering</h3>
+                    <p>Sensors are organized dynamically. Cluster Means (KM) evaluates sensor trust based on historical data, filtering out faulty data streams before aggregation.</p>
+                    <span class="arch-link">DATA FLOW → MODEL CLUSTERING</span>
+                </div>
+                <!-- Card 2 -->
+                <div class="arch-card">
+                    <div class="arch-icon" style="--icon-color: #a78bfa;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>Adaptive Activation</h3>
+                    <p>Nodes is semiotically is homogeneous sensor clusters with environmentally-tugged thresholds, priorit reducing protocol threats, preserving network integrity.</p>
+                    <span class="arch-link">THRESHOLD → ACTIVATION GATE</span>
+                </div>
+                <!-- Card 3 -->
+                <div class="arch-card">
+                    <div class="arch-icon" style="--icon-color: #34d399;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3>Fault Detection</h3>
+                    <p>Orchestrates peer-to-peer reputational cross-validation, analyzing the real-time reporting pipeline to halt untrusted, high-latency data.</p>
+                    <span class="arch-link">P2P → VALIDATION LAYER</span>
+                </div>
+                <!-- Card 4 -->
+                <div class="arch-card">
+                    <div class="arch-icon" style="--icon-color: #f472b6;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h2M7 12h4"/><path d="M15 8l2 2-2 2"/></svg>
+                    </div>
+                    <h3>ML Predictive Engine</h3>
+                    <p>Aggregated, trusted data is processed via Random Forest and SVM models to forecast zone-by-zone stability variations.</p>
+                    <div class="arch-metrics" id="arch-ml-metrics">
+                        <div class="arch-metric-pill"><span class="arch-metric-val" id="ml-accuracy">--</span><span class="arch-metric-label">ACCURACY</span></div>
+                        <div class="arch-metric-pill"><span class="arch-metric-val" id="ml-precision">--</span><span class="arch-metric-label">PRECISION</span></div>
+                        <div class="arch-metric-pill"><span class="arch-metric-val" id="ml-recall">--</span><span class="arch-metric-label">RECALL</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ SYSTEM METRICS & PERFORMANCE ═══════════════════ -->
+    <section id="metrics" class="section">
+        <div class="section-container">
+            <div class="section-intro">
+                <h2>System Metrics & Performance</h2>
+                <p>Comprehensive overview of sensor network health and machine learning pipeline efficacy.</p>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card" id="kpi-total">
+                    <span class="kpi-label">TOTAL SENSORS</span>
+                    <span class="kpi-value" id="total-sensors">--</span>
+                </div>
+                <div class="kpi-card" id="kpi-active">
+                    <span class="kpi-label">ACTIVE SENSORS</span>
+                    <span class="kpi-value kpi-accent" id="active-sensors">--</span>
+                </div>
+                <div class="kpi-card" id="kpi-faulty">
+                    <span class="kpi-label">FAULTY SENSORS</span>
+                    <span class="kpi-value kpi-warning" id="faulty-sensors">--</span>
+                </div>
+                <div class="kpi-card" id="kpi-clusters">
+                    <span class="kpi-label">TOTAL CLUSTERS</span>
+                    <span class="kpi-value" id="total-clusters">--</span>
+                </div>
+                <div class="kpi-card" id="kpi-trust">
+                    <span class="kpi-label">MEAN TRUST SCORE</span>
+                    <span class="kpi-value kpi-green" id="avg-trust">--</span>
+                </div>
+            </div>
+
+            <!-- Pipeline + Chart Row -->
+            <div class="perf-grid">
+                <!-- Pipeline Efficacy -->
+                <div class="perf-card">
+                    <h3>Pipeline Efficacy</h3>
+                    <div class="pipeline-bars" id="pipeline-bars">
+                        <!-- JS Populated -->
+                    </div>
+                </div>
+                <!-- Performance Chart -->
+                <div class="perf-card">
+                    <h3>Performance Over Iterations</h3>
+                    <div class="chart-legend-row" id="chart-legend">
+                        <span class="chart-legend-item" data-color="#38bdf8">● ACCURACY</span>
+                        <span class="chart-legend-item" data-color="#a78bfa">● PRECISION</span>
+                        <span class="chart-legend-item" data-color="#34d399">● RECALL</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="perf-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ NETWORK STATUS MAP ═══════════════════ -->
+    <section id="network-map" class="section">
+        <div class="section-container">
+            <div class="section-intro">
+                <h2>Network Status Map</h2>
+                <p>Real-time sensor network visualization with trust-level clustering and fault identification.</p>
+            </div>
+
+            <div class="map-and-table-grid">
+                <div class="map-card">
+                    <div class="map-card-header">
+                        <span class="badge" id="cluster-count">5 Clusters</span>
+                        <div class="map-legend">
+                            <div class="legend-item"><span class="dot dot-low"></span> Low</div>
+                            <div class="legend-item"><span class="dot dot-medium"></span> Medium</div>
+                            <div class="legend-item"><span class="dot dot-high"></span> High</div>
+                            <div class="legend-item"><span class="dot dot-critical"></span> Critical</div>
+                            <div class="legend-item"><span class="dot dot-faulty">✕</span> Faulty</div>
+                        </div>
+                    </div>
+                    <div class="map-container" id="sensor-map">
+                        <!-- Sensor points injected via JS -->
+                        <div class="map-grid-overlay"></div>
+                        <div class="loading-overlay" id="map-loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Road Risk Table -->
+                <div class="table-card">
+                    <h3>Road Infrastructure Risk</h3>
+                    <div class="table-container">
+                        <table id="road-table">
+                            <thead>
+                                <tr>
+                                    <th>Road Segment</th>
+                                    <th>Risk Level</th>
+                                    <th>Max Prob</th>
+                                    <th>Nearby</th>
+                                </tr>
+                            </thead>
+                            <tbody id="road-table-body">
+                                <!-- Rows injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer id="site-footer">
+        <div class="footer-inner">
+            <a href="#" class="footer-logo">Safe<span>Slope</span></a>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Data Sources</a>
+                <a href="#">API Documentation</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 SafeSlope Technical Research Group. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Local JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

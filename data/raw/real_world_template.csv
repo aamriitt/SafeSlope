@@ -1,0 +1,4 @@
+id,lat,lng,elevation,risk,rain,soil_moisture,tilt
+REAL-001,27.5501,85.3421,1400.0,medium,45.2,35.5,2.1
+REAL-002,27.6122,85.451,2100.5,high,82.1,75.0,12.4
+REAL-003,28.1205,86.112,3200.0,critical,12.5,10.2,0.5
